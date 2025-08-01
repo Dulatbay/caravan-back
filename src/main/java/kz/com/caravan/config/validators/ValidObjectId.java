@@ -1,0 +1,18 @@
+package kz.com.caravan.config.validators;
+
+import jakarta.validation.Constraint;
+import jakarta.validation.Payload;
+import kz.com.caravan.config.validators.impl.ObjectIdValidator;
+
+import java.lang.annotation.*;
+
+@Documented
+@Constraint(validatedBy = ObjectIdValidator.class)
+@Target({ElementType.FIELD, ElementType.PARAMETER})
+@Retention(RetentionPolicy.RUNTIME)
+public @interface ValidObjectId {
+    String message() default "Invalid ObjectId";
+    Class<?>[] groups() default {};
+    Class<? extends Payload>[] payload() default {};
+}
+

@@ -1,0 +1,36 @@
+spring:
+  application:
+    name: caravan
+  data:
+    mongodb:
+      uri: ${MONGODB_URI:mongodb://user_qit:123@localhost:27017/?maxPoolSize=100}
+      database: caravan
+      auto-index-creation: true
+  jpa:
+    show-sql: true
+    hibernate:
+      ddl-auto: create-drop
+app-config:
+  initialize-doors: false
+
+artemis:
+  base-url: https://10.60.10.103
+  app-key: 20058609
+  app-secret: rYKeHwBicwLwPQKxtLVG
+
+logging:
+  level:
+    feign: DEBUG
+    feign.client: DEBUG
+    org.springframework.cloud.openfeign: DEBUG
+    com.netflix.discovery: WARN
+    kz.com.caravan: debug
+
+
+
+server:
+  servlet:
+    context-path: /api
+#  port: 8181
+
+
